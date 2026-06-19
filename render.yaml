@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: oxford-learning
+    runtime: node
+    rootDir: bot
+    buildCommand: npm install && node copy-public.js
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: NODE_VERSION
+        value: "20"

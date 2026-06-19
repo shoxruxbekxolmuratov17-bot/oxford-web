@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ro'yxatdan o'tish — Oxford Learning Center</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js (lightweight bg) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/register.css" />
+</head>
+<body class="register-page">
+
+<!-- Mini 3D Background -->
+<canvas id="mini-canvas"></canvas>
+
+<!-- Gradient blobs -->
+<div class="blob blob-1" style="opacity:0.5;"></div>
+<div class="blob blob-2" style="opacity:0.4;"></div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ── Header ── -->
+<header class="reg-header">
+  <a href="index.html" class="logo">
+    <img src="assets/logo.svg" alt="Oxford Learning Center" />
+  </a>
+
+  <a href="index.html" class="back-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M19 12H5M12 5l-7 7 7 7"/>
+    </svg>
+    Bosh sahifaga
+  </a>
+</header>
+
+<!-- ── Main ── -->
+<main class="reg-main">
+  <div class="reg-container">
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-steps">
+        <div class="prog-step active" data-step="1">
+          <div class="prog-step-circle">1</div>
+          <div class="prog-step-label">Ma'lumotlar</div>
+        </div>
+
+        <div class="prog-connector" id="conn-1-2"></div>
+
+        <div class="prog-step" data-step="2">
+          <div class="prog-step-circle">2</div>
+          <div class="prog-step-label">To'lov</div>
+        </div>
+
+        <div class="prog-connector" id="conn-2-3"></div>
+
+        <div class="prog-step" data-step="3">
+          <div class="prog-step-circle">3</div>
+          <div class="prog-step-label">Tasdiqlash</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+
+      <!-- Alert box -->
+      <div id="form-alert" style="display:none; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.3); border-radius:10px; padding:12px 16px; margin-bottom:20px; font-size:0.9rem; color:#f87171;"></div>
+
+      <!-- ══════ STEP 1: Ma'lumotlar ══════ -->
+      <div class="step-panel active" id="panel-1">
+        <div class="step-title">
+          📝 Ma'lumotlaringiz
+        </div>
+        <p class="step-subtitle">
+          Iltimos, haqiqiy ma'lumotlaringizni kiriting.<br/>
+          Talaba kartasi shu ma'lumotlar asosida shakllanadi.
+        </p>
+
+        <form id="step1-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="lastName">Familiya</label>
+              <input type="text" id="lastName" name="lastName" class="form-input"
+                     placeholder="ALIYEV" autocomplete="family-name" required />
+              <div class="input-error"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="firstName">Ism</label>
+              <input type="text" id="firstName" name="firstName" class="form-input"
+                     placeholder="JASUR" autocomplete="given-name" required />
+              <div class="input-error"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">Telefon raqami</label>
+            <div class="phone-input-wrap">
+              <div class="phone-code">🇺🇿 +998</div>
+              <input type="tel" id="phone" name="phone" class="form-input"
+                     placeholder="90 123 45 67" maxlength="12"
+                     pattern="[0-9]{9}" required />
+            </div>
+            <div class="input-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email (ixtiyoriy)</label>
+            <input type="email" id="email" name="email" class="form-input"
+                   placeholder="jasur@gmail.com" autocomplete="email" />
+            <div class="input-error"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="grade">Sinf / Kurs</label>
+              <select id="grade" name="grade" class="form-input form-select" required>
+                <option value="">Tanlang...</option>
+                <optgroup label="Maktab">
+                  <option value="7-sinf">7-sinf</option>
+                  <option value="8-sinf">8-sinf</option>
+                  <option value="9-sinf">9-sinf</option>
+                  <option value="10-sinf">10-sinf</option>
+                  <option value="11-sinf">11-sinf</option>
+                </optgroup>
+                <optgroup label="Oliy ta'lim">
+                  <option value="1-kurs">1-kurs</option>
+                  <option value="2-kurs">2-kurs</option>
+                  <option value="3-kurs">3-kurs</option>
+                  <option value="4-kurs">4-kurs</option>
+                  <option value="Magistratura">Magistratura</option>
+                </optgroup>
+                <optgroup label="Boshqa">
+                  <option value="Bitiruvchi">Bitiruvchi</option>
+                  <option value="Kattalar">Kattalar (18+)</option>
+                </optgroup>
+              </select>
+              <div class="input-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="testType">Test turi</label>
+              <select id="testType" name="testType" class="form-input form-select" required>
+                <option value="">Tanlang...</option>
+                <option value="IELTS Mock Test">IELTS Mock Test</option>
+                <option value="SAT Mock Test">SAT Mock Test</option>
+                <option value="DTM Mock Test">DTM Mock Test</option>
+                <option value="CEFR Mock Test">CEFR Mock Test</option>
+                <option value="Kuzatuv testi">Kuzatuv testi</option>
+                <option value="Umumiy bilim">Umumiy bilim testi</option>
+              </select>
+              <div class="input-error"></div>
+            </div>
+          </div>
+
+          <button type="submit" class="step-submit">
+            <span class="btn-text">Davom etish →</span>
+            <div class="btn-spinner"></div>
+          </button>
+        </form>
+      </div>
+
+      <!-- ══════ STEP 2: To'lov ══════ -->
+      <div class="step-panel" id="panel-2">
+        <div class="step-title">💳 To'lov</div>
+        <p class="step-subtitle">
+          Quyidagi karta raqamiga <strong style="color:var(--gold);">412 000 so'm</strong> o'tkazing,
+          so'ng "To'lovni tasdiqlayman" tugmasini bosing.
+        </p>
+
+        <!-- To'lov paneli -->
+        <div id="pay-main-panel">
+
+          <!-- To'lov miqdori banner -->
+          <div class="pay-amount-row">
+            <div class="pay-amount-label">To'lov miqdori</div>
+            <div class="pay-amount-value">412 000 <span>so'm</span></div>
+          </div>
+
+          <!-- Karta ko'rinishi -->
+          <div class="merchant-card">
+            <div class="mc-top">
+              <div class="mc-chip">
+                <div class="mc-chip-line"></div>
+                <div class="mc-chip-line"></div>
+              </div>
+              <div class="mc-logo">
+                <span class="mc-logo-circle mc-c1"></span>
+                <span class="mc-logo-circle mc-c2"></span>
+              </div>
+            </div>
+
+            <div class="mc-number" id="mc-display-number">0000 0000 0000 0000</div>
+
+            <div class="mc-bottom">
+              <div>
+                <div class="mc-label">Karta egasi</div>
+                <div class="mc-value" id="mc-display-holder">— —</div>
+              </div>
+              <div class="mc-copy-btn" id="copy-card-btn" title="Nusxa olish">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+                <span id="copy-text">Nusxa olish</span>
+              </div>
+            </div>
+
+            <div class="mc-amount-badge">
+              <span>💰</span>
+              <span id="mc-amount-text">412 000 so'm</span>
+            </div>
+          </div>
+
+          <!-- Izoh -->
+          <div class="pay-comment-row">
+            <div class="pay-comment-label">📝 To'lov izohi:</div>
+            <div class="pay-comment-value" id="pay-comment-text">Oxford Mock Test uchun to'lov</div>
+          </div>
+
+          <!-- To'lov ilovalari -->
+          <div class="pay-methods-label">To'lov ilovasini tanlang:</div>
+
+          <div class="pay-methods-grid">
+            <!-- Click -->
+            <button class="pay-method-btn pay-click" id="btn-click" onclick="openPayment('click')">
+              <div class="pm-icon">
+                <svg viewBox="0 0 40 40" width="32" height="32">
+                  <rect width="40" height="40" rx="10" fill="#00A651"/>
+                  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="white" font-weight="800" font-size="11" font-family="Arial">CLICK</text>
+                </svg>
+              </div>
+              <div class="pm-info">
+                <div class="pm-name">Click</div>
+                <div class="pm-desc">Karta orqali</div>
+              </div>
+              <div class="pm-arrow">→</div>
+            </button>
+
+            <!-- Payme -->
+            <button class="pay-method-btn pay-payme" id="btn-payme" onclick="openPayment('payme')">
+              <div class="pm-icon">
+                <svg viewBox="0 0 40 40" width="32" height="32">
+                  <rect width="40" height="40" rx="10" fill="#00B5E2"/>
+                  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="white" font-weight="800" font-size="9.5" font-family="Arial">Payme</text>
+                </svg>
+              </div>
+              <div class="pm-info">
+                <div class="pm-name">Payme</div>
+                <div class="pm-desc">Karta orqali</div>
+              </div>
+              <div class="pm-arrow">→</div>
+            </button>
+
+            <!-- Paynet -->
+            <button class="pay-method-btn pay-paynet" id="btn-paynet" onclick="openPayment('paynet')">
+              <div class="pm-icon">
+                <svg viewBox="0 0 40 40" width="32" height="32">
+                  <rect width="40" height="40" rx="10" fill="#F47920"/>
+                  <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="white" font-weight="800" font-size="9" font-family="Arial">Paynet</text>
+                </svg>
+              </div>
+              <div class="pm-info">
+                <div class="pm-name">Paynet</div>
+                <div class="pm-desc">Bank o'tkazma</div>
+              </div>
+              <div class="pm-arrow">→</div>
+            </button>
+          </div>
+
+          <!-- Ilova ochilgandan keyin ko'rsatiladigan blok -->
+          <div class="pay-opened-hint" id="pay-opened-hint">
+            <div class="poh-icon">✅</div>
+            <div class="poh-text">
+              Ilova ochildi. Pul o'tkazib bo'lganingizdan keyin quyidagi tugmani bosing.
+            </div>
+          </div>
+
+          <!-- TO'LADIM tugmasi -->
+          <button class="step-submit pay-confirm-btn" id="pay-confirm-btn">
+            <span class="btn-text">✅ To'lovni tasdiqlayman</span>
+            <div class="btn-spinner"></div>
+          </button>
+
+          <!-- Test uchun (skip) tugma -->
+          <button class="pay-skip-btn" id="pay-skip-btn">
+            🧪 Test uchun o'tkazib yuborish
+          </button>
+
+          <!-- Orqaga -->
+          <button class="pay-back-btn" onclick="window._goToStep && window._goToStep(1)">
+            ← Orqaga
+          </button>
+        </div>
+
+        <!-- To'lov tasdiq animatsiyasi -->
+        <div class="payment-success-anim" id="payment-success-anim">
+          <div class="check-circle">✓</div>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; margin-bottom:8px;">To'lov qabul qilindi!</h3>
+          <p style="color:var(--muted);">Talaba kartangiz tayyorlanmoqda...</p>
+        </div>
+      </div>
+
+      <!-- ══════ STEP 3: Muvaffaqiyat ══════ -->
+      <div class="step-panel" id="panel-3">
+        <div class="success-header">
+          <div class="success-icon">🎓</div>
+          <h2>Tabriklaymiz!</h2>
+          <p>Ro'yxatdan o'tish muvaffaqiyatli yakunlandi. Talaba kartangiz tayyor.</p>
+        </div>
+
+        <div class="student-card-wrapper">
+          <canvas id="student-card-canvas"></canvas>
+
+          <div class="card-actions">
+            <button id="download-card" class="btn btn-gold">
+              ⬇ Yuklab olish
+            </button>
+            <button id="share-card" class="btn btn-ghost">
+              📤 Ulashish
+            </button>
+          </div>
+
+          <div id="telegram-status" class="telegram-status pending">
+            ⏳ Telegram botga yuborilmoqda...
+          </div>
+        </div>
+
+        <!-- Info cards -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;">
+          <div style="background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:1.5rem; margin-bottom:6px;">📅</div>
+            <div style="font-size:0.8rem; color:var(--muted);">Test sanasi</div>
+            <div style="font-size:0.9rem; font-weight:600; margin-top:2px;" id="test-date-display">Tez kunda e'lon qilinadi</div>
+          </div>
+          <div style="background:var(--glass); border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:1.5rem; margin-bottom:6px;">📍</div>
+            <div style="font-size:0.8rem; color:var(--muted);">Manzil</div>
+            <div style="font-size:0.9rem; font-weight:600; margin-top:2px;">Toshkent, Oxford MC</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(108,99,255,0.07); border:1px solid rgba(108,99,255,0.2); border-radius:12px; padding:16px; margin-top:16px;">
+          <h4 style="font-family:'Space Grotesk',sans-serif; font-size:0.9rem; font-weight:700; margin-bottom:8px;">📋 Keyingi qadamlar:</h4>
+          <ul style="color:var(--muted); font-size:0.85rem; line-height:2; list-style:none; padding:0;">
+            <li>✅ Kartangizni saqlang yoki yuklab oling</li>
+            <li>✅ Test kuni kartangizni olib keling</li>
+            <li>✅ Telegram orqali xabarlarni kuzating</li>
+            <li>✅ Savollar bo'lsa: +998 90 123 45 67</li>
+          </ul>
+        </div>
+
+        <a href="index.html" class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:20px;">
+          ← Bosh sahifaga qaytish
+        </a>
+      </div>
+
+    </div><!-- /form-card -->
+  </div><!-- /reg-container -->
+</main>
+
+<script src="config.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/register.js"></script>
+
+<script>
+  // Prefill test type from URL
+  document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const test = urlParams.get('test');
+    if (test) {
+      const sel = document.getElementById('testType');
+      if (sel) {
+        for (let opt of sel.options) {
+          if (opt.value === test || opt.text === test) {
+            sel.value = opt.value;
+            break;
+          }
+        }
+      }
+    }
+
+    // Phone number formatting
+    const phoneInput = document.getElementById('phone');
+    phoneInput?.addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g,'').slice(0,9);
+      e.target.value = v;
+    });
+
+    // Real-time test date
+    const dateEl = document.getElementById('test-date-display');
+    if (dateEl) {
+      const next = new Date();
+      next.setDate(next.getDate() + 7);
+      dateEl.textContent = next.toLocaleDateString('uz-UZ', { day:'numeric', month:'long', year:'numeric' });
+    }
+  });
+</script>
+</body>
+</html>

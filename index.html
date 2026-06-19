@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oxford Learning Center — Mock Test Portali</title>
+  <meta name="description" content="Oxford Learning Center — IELTS, SAT, DTM mock testlariga professional tayyorgarlik. Ro'yxatdan o'ting va imtihon sanasini belgilang." />
+
+  <!-- Preconnect fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Extra inline styles for specific landing page elements */
+    .nav-links a.active { color: var(--gold); }
+    .nav-links a.active::after { width: 100%; background: var(--gold); }
+
+    .hero-float {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 380px;
+      max-width: 40vw;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-stat-card {
+      background: rgba(13,13,43,0.7);
+      border: 1px solid rgba(108,99,255,0.25);
+      border-radius: 16px;
+      padding: 20px 24px;
+      backdrop-filter: blur(16px);
+      animation: floatCard 4s ease-in-out infinite alternate;
+    }
+    .hero-stat-card:nth-child(2) { animation-delay: -2s; }
+    .hero-stat-card:nth-child(3) { animation-delay: -1s; }
+
+    @keyframes floatCard {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-12px); }
+    }
+    .hero-stat-card .h-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--gold), var(--primary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-stat-card .h-label { color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 900px) { .hero-float { display: none; } }
+
+    /* Scroll 3D koridor */
+    .scroll-experience {
+      height: 450vh;
+      position: relative;
+    }
+    .scroll-experience-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .corridor-ui {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      pointer-events: none;
+      transition: opacity 0.1s;
+    }
+    .corridor-ui .hero-content { pointer-events: auto; max-width: 520px; }
+    .corridor-ui h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.5px;
+    }
+    .scroll-explore {
+      position: absolute;
+      bottom: 48px;
+      left: 5%;
+      z-index: 3;
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      pointer-events: none;
+    }
+    .scroll-explore::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: rgba(255,255,255,0.3);
+    }
+    .scroll-progress-bar {
+      position: fixed;
+      top: 72px;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--primary));
+      z-index: 101;
+      width: calc(var(--scroll-progress, 0) * 100%);
+      transition: width 0.05s linear;
+    }
+    body.corridor-mode .blob { opacity: 0; }
+    body.corridor-mode #bg-canvas { background: #0a0806; }
+
+    /* Test card specific */
+    .test-card-ielts   { border-top: 3px solid #3b82f6; }
+    .test-card-sat     { border-top: 3px solid #f5c842; }
+    .test-card-dtm     { border-top: 3px solid #22c55e; }
+    .test-card-cefr    { border-top: 3px solid #8b5cf6; }
+    .test-card-kuzatuv { border-top: 3px solid #ef4444; }
+    .test-card-iq      { border-top: 3px solid #f97316; }
+  </style>
+</head>
+<body>
+
+<!-- 3D Canvas Background -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- Gradient blobs -->
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<div class="content-layer">
+
+  <!-- ══════════ NAVIGATION ══════════ -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo.svg" alt="Oxford Learning Center" />
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">Biz haqimizda</a></li>
+      <li><a href="#tests">Testlar</a></li>
+      <li><a href="#how">Qanday ishlaydi</a></li>
+      <li><a href="#stats">Statistika</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="register.html" class="btn btn-gold btn-sm">Ro'yxatdan o'tish →</a>
+    </div>
+
+    <div class="nav-burger" role="button" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu">
+    <button class="close-btn" aria-label="Yopish">✕</button>
+    <a href="#about">Biz haqimizda</a>
+    <a href="#tests">Testlar</a>
+    <a href="#how">Qanday ishlaydi</a>
+    <a href="#stats">Statistika</a>
+    <a href="register.html" class="btn btn-gold">Ro'yxatdan o'tish →</a>
+  </div>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="home">
+    <div class="particles"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Qabul 2026 — Ro'yxat ochiq
+      </div>
+
+      <h1>
+        Mock Test uchun<br />
+        <span class="gradient-text">Oxford</span> ga<br />
+        Xush Kelibsiz
+      </h1>
+
+      <p>
+        IELTS, SAT, DTM va boshqa xalqaro imtihonlarga
+        professional tayyorgarlik ko'ring. Haqiqiy imtihon
+        sharoitida o'zingizni sinab ko'ring.
+      </p>
+
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-gold btn-lg">
+          Ro'yxatdan o'tish →
+        </a>
+        <a href="#tests" class="btn btn-ghost btn-lg">Testlarni ko'rish</a>
+      </div>
+    </div>
+
+    <div class="hero-float">
+      <div class="hero-stat-card">
+        <div class="h-num">2000+</div>
+        <div class="h-label">Muvaffaqiyatli o'quvchilar</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="h-num">98%</div>
+        <div class="h-label">Maqsadga erishish darajasi</div>
+      </div>
+      <div class="hero-stat-card" style="border-color:rgba(245,200,66,0.3);">
+        <div style="font-size:0.85rem;color:var(--muted);margin-bottom:4px;">To'lov miqdori</div>
+        <div class="h-num" style="font-size:1.5rem;">412 000 so'm</div>
+        <div class="h-label">Payme orqali xavfsiz to'lov</div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Pastga aylantiring</span>
+      <div class="arrow"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section id="about">
+    <div class="section-header reveal">
+      <span class="section-label">Nima uchun Oxford?</span>
+      <h2>Eng yaxshi tayyorgarlik markazi</h2>
+      <p>Oxford Learning Center — xalqaro standartlarga mos, professional ustozlar va ilg'or metodika bilan ishlaydigan o'quv markazi.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="glass-card feature-card reveal reveal-delay-1">
+        <div class="feature-icon">🎯</div>
+        <h3>Real Imtihon Sharoiti</h3>
+        <p>Mock testlar haqiqiy imtihon sharoitida — vaqt cheklovi, baholash va to'liq tahlil bilan o'tkaziladi.</p>
+      </div>
+      <div class="glass-card feature-card reveal reveal-delay-2">
+        <div class="feature-icon">📊</div>
+        <h3>Batafsil Natija Tahlili</h3>
+        <p>Har bir test bo'yicha kuchli va zaif tomonlaringiz aniqlanib, shaxsiy o'sish rejasi tuziladi.</p>
+      </div>
+      <div class="glass-card feature-card reveal reveal-delay-3">
+        <div class="feature-icon">👨‍🏫</div>
+        <h3>Tajribali Ustozlar</h3>
+        <p>Band 8.0+ va CEFR C2 sertifikatli o'qituvchilar tomonidan ko'rib chiqilgan testlar va sharhlar.</p>
+      </div>
+      <div class="glass-card feature-card reveal reveal-delay-4">
+        <div class="feature-icon">📱</div>
+        <h3>Online Natijalar</h3>
+        <p>Natijalar darhol Telegram bot orqali yuboriladi va shaxsiy kabinetingizda saqlanadi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TESTS ══════════ -->
+  <section id="tests">
+    <div class="section-header reveal">
+      <span class="section-label">Testlar</span>
+      <h2>Qaysi testga tayyorlanmoqchisiz?</h2>
+      <p>Xalqaro va mahalliy imtihonlar bo'yicha keng qamrovli mock test dasturimiz</p>
+    </div>
+
+    <div class="tests-grid">
+      <div class="glass-card test-card test-card-ielts reveal reveal-delay-1">
+        <span class="tag">Xalqaro</span>
+        <h3>IELTS</h3>
+        <p>Reading, Writing, Listening, Speaking — to'liq 4 modul bo'yicha real sharoitda test</p>
+        <div class="test-price">412 000 so'm</div>
+        <a href="register.html?test=IELTS" class="test-arrow">→</a>
+      </div>
+
+      <div class="glass-card test-card test-card-sat reveal reveal-delay-2">
+        <span class="tag">Xalqaro</span>
+        <h3>SAT</h3>
+        <p>Math va Evidence-Based Reading & Writing bo'limlari bo'yicha to'liq simulyatsiya</p>
+        <div class="test-price">412 000 so'm</div>
+        <a href="register.html?test=SAT" class="test-arrow">→</a>
+      </div>
+
+      <div class="glass-card test-card test-card-dtm reveal reveal-delay-3">
+        <span class="tag">Mahalliy</span>
+        <h3>DTM</h3>
+        <p>O'zbekiston davlat test markazi standartlarida — barcha fanlar bo'yicha sinovlar</p>
+        <div class="test-price">412 000 so'm</div>
+        <a href="register.html?test=DTM" class="test-arrow">→</a>
+      </div>
+
+      <div class="glass-card test-card test-card-cefr reveal reveal-delay-4">
+        <span class="tag">Xalqaro</span>
+        <h3>CEFR</h3>
+        <p>A1 dan C2 gacha — Evropa til sertifikati darajasini aniqlash uchun professional test</p>
+        <div class="test-price">412 000 so'm</div>
+        <a href="register.html?test=CEFR" class="test-arrow">→</a>
+      </div>
+
+      <div class="glass-card test-card test-card-kuzatuv reveal reveal-delay-1">
+        <span class="tag">Maxsus</span>
+        <h3>Kuzatuv testi</h3>
+        <p>O'quvchining joriy darajasi va rivojlanish yo'nalishini aniqlash uchun diagnostika testi</p>
+        <div class="test-price">412 000 so'm</div>
+        <a href="register.html?test=Kuzatuv+testi" class="test-arrow">→</a>
+      </div>
+
+      <div class="glass-card test-card test-card-iq reveal reveal-delay-2" style="background:linear-gradient(135deg,rgba(245,200,66,0.08),rgba(108,99,255,0.05));">
+        <span class="tag" style="color:var(--primary);">Premium</span>
+        <h3>Umumiy bilim</h3>
+        <p>Mantiqiy fikrlash, matematik qobiliyat va umumiy bilim darajasi bo'yicha keng qamrovli test</p>
+        <div class="test-price">412 000 so'm</div>
+        <a href="register.html?test=Umumiy+bilim" class="test-arrow">→</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ HOW IT WORKS ══════════ -->
+  <section id="how">
+    <div class="section-header reveal">
+      <span class="section-label">Jarayon</span>
+      <h2>3 qadamda mock testga yoziling</h2>
+      <p>Tizimga kirishdan to mock test topshirishgacha oddiy va tez jarayon</p>
+    </div>
+
+    <div class="steps-container">
+      <div class="glass-card step-card reveal reveal-delay-1">
+        <div class="step-number">1</div>
+        <div class="step-icon">📝</div>
+        <h3>Ma'lumotlaringizni kiriting</h3>
+        <p>Ism, familiya, telefon raqami va qaysi testga yozilmoqchi ekanligingizni tanlang</p>
+        <div class="step-connector">→</div>
+      </div>
+
+      <div class="glass-card step-card reveal reveal-delay-2">
+        <div class="step-number">2</div>
+        <div class="step-icon">💳</div>
+        <h3>Payme orqali to'lang</h3>
+        <p>412 000 so'm miqdorida xavfsiz onlayn to'lov. Payme, Uzum yoki karta orqali</p>
+        <div class="step-connector">→</div>
+      </div>
+
+      <div class="glass-card step-card reveal reveal-delay-3">
+        <div class="step-number">3</div>
+        <div class="step-icon">🎓</div>
+        <h3>Kartangizni oling</h3>
+        <p>To'lov tasdiqlangach, shaxsiy talaba kartangiz Telegram botga va qurilmangizga yuboriladi</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:48px;" class="reveal">
+      <a href="register.html" class="btn btn-gold btn-lg">Hoziroq boshlash →</a>
+    </div>
+  </section>
+
+  <!-- ══════════ STATS ══════════ -->
+  <section id="stats">
+    <div class="section-header reveal">
+      <span class="section-label">Raqamlarda</span>
+      <h2>Oxford natijalari</h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="glass-card stat-card reveal reveal-delay-1">
+        <div class="stat-number" data-count="2000" data-suffix="+">0</div>
+        <div class="stat-label">O'quvchilar</div>
+      </div>
+      <div class="glass-card stat-card reveal reveal-delay-2">
+        <div class="stat-number" data-count="98" data-suffix="%">0</div>
+        <div class="stat-label">Muvaffaqiyat</div>
+      </div>
+      <div class="glass-card stat-card reveal reveal-delay-3">
+        <div class="stat-number" data-count="50" data-suffix="+">0</div>
+        <div class="stat-label">Mock testlar</div>
+      </div>
+      <div class="glass-card stat-card reveal reveal-delay-4">
+        <div class="stat-number" data-count="8" data-suffix="+">0</div>
+        <div class="stat-label">Yillik tajriba</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CTA ══════════ -->
+  <section id="cta">
+    <div class="cta-inner reveal">
+      <h2>Mock Testga Hoziroq Ro'yxatdan O'ting!</h2>
+      <p>O'z darajangizni bilib oling. To'lov qilsangiz — ro'yxatdan o'tgansiz. Juda oson.</p>
+
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-gold btn-lg">Ro'yxatdan o'tish →</a>
+        <a href="tel:+998901234567" class="btn btn-ghost btn-lg">📞 Bog'lanish</a>
+      </div>
+
+      <div class="payment-badges">
+        <div class="payment-badge">💳 Payme</div>
+        <div class="payment-badge">💳 Uzum</div>
+        <div class="payment-badge">🏦 Click</div>
+        <div class="payment-badge">🔒 Xavfsiz to'lov</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="Oxford Learning Center" style="height:44px;" />
+        <p>Oxford Learning Center — xalqaro imtihonlarga tayyorlovchi zamonaviy o'quv markazi. Professional mock testlar va individual yondashuv bilan maqsadingizga erishing.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Portal</h4>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="#tests">Testlar</a>
+        <a href="register.html">Ro'yxatdan o'tish</a>
+        <a href="#about">Biz haqimizda</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Yordam</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Foydalanish shartlari</a>
+        <a href="#">Maxfiylik siyosati</a>
+        <a href="#">To'lov xizmatlari</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Aloqa</h4>
+        <div class="footer-contact-item">📞 +998 90 123 45 67</div>
+        <div class="footer-contact-item">📧 info@oxford.uz</div>
+        <div class="footer-contact-item">📍 Toshkent shahri</div>
+        <div class="footer-contact-item">🕐 9:00 – 18:00</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Oxford Learning Center by Addel. Barcha huquqlar himoyalangan.</span>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Telegram">✈️</a>
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /content-layer -->
+
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+
+<!-- Preselect test from URL -->
+<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const testParam = urlParams.get('test');
+  if (testParam) {
+    document.querySelectorAll('.test-card').forEach(card => {
+      const link = card.querySelector('.test-arrow');
+      if (link && link.href.includes(encodeURIComponent(testParam))) {
+        card.style.borderColor = 'var(--primary)';
+      }
+    });
+  }
+</script>
+</body>
+</html>

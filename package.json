@@ -1,0 +1,21 @@
+{
+  "name": "oxford-telegram-bot",
+  "version": "1.0.0",
+  "description": "Oxford Learning Center — Telegram bot va web sayt API",
+  "main": "index.js",
+  "scripts": {
+    "prestart": "node copy-public.js",
+    "start": "node index.js",
+    "dev": "node copy-public.js && node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1",
+    "node-telegram-bot-api": "^0.66.0"
+  }
+}
